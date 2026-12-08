@@ -21,6 +21,8 @@ from typing import Any, List, Dict, Optional
 
 from fastapi import APIRouter
 
+from .utils import write_file_atomic
+
 logger = logging.getLogger("uvicorn.error")
 
 
@@ -340,8 +342,7 @@ class Plugin:
                 plugin_id: plugin.enabled
                 for plugin_id, plugin in self.plugins.items()
             }
-            with open(self.config_file, 'w', encoding='utf-8') as f:
-                json.dump(config, f, indent=2)
+            write_file_atomic(Path(self.config_file), json.dumps(config, indent=2))
         except Exception as e:
             logger.error("Failed to save plugin config: %s", e)
 

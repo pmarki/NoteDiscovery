@@ -42,6 +42,7 @@ from .utils import (
     ensure_index_built,
     get_note_content,
     save_note,
+    write_file_atomic,
     delete_note,
     search_notes,
     create_note_metadata,
@@ -1371,8 +1372,7 @@ async def put_media(media_path: str, request: Request):
             raise HTTPException(status_code=400, detail="Body must be a valid PNG image")
 
         try:
-            with open(full_path, 'wb') as f:
-                f.write(body)
+            write_file_atomic(full_path, body)
         except OSError as e:
             raise HTTPException(status_code=500, detail=safe_error_message(e, "Failed to save file"))
 

@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from typing import Optional, Dict, Any
 import threading
 
-from .utils import validate_path_security
+from .utils import validate_path_security, write_file_atomic
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -168,10 +168,9 @@ def save_tokens(data_dir: str, tokens: Dict[str, Dict[str, Any]]) -> bool:
         # Ensure parent directory exists
         tokens_file.parent.mkdir(parents=True, exist_ok=True)
         
-        with open(tokens_file, 'w', encoding='utf-8') as f:
-            json.dump(tokens, f, indent=2, ensure_ascii=False)
+        write_file_atomic(tokens_file, json.dumps(tokens, indent=2, ensure_ascii=False))
         return True
-    except IOError as e:
+    except OSError as e:
         logger.error("Failed to save share tokens: %s", e)
         return False
 

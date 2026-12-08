@@ -10,6 +10,7 @@ import os
 import posixpath
 import re
 import shutil
+import tempfile
 import threading
 import time
 import traceback
@@ -970,6 +971,49 @@ def folder_exists_exact(notes_dir: str, folder_path: str) -> bool:
     return True
 
 
+def write_file_atomic(path: Path, data, encoding: str = 'utf-8') -> None:
+    """Replace path with data so a crash or full disk leaves the old file whole.
+
+    The data goes to a hidden temp file next to it, is flushed to disk, and is
+    then renamed over the original. A symlink is followed, so the file it points
+    to is replaced and the link stays. The file keeps its permissions, and a new
+    one gets the usual umask ones rather than mkstemp's 0600.
+    """
+    path = Path(os.path.realpath(path))
+    try:
+        mode = path.stat().st_mode & 0o7777
+    except FileNotFoundError:
+        umask = os.umask(0)
+        os.umask(umask)
+        mode = 0o666 & ~umask
+    fd, temp_name = tempfile.mkstemp(dir=path.parent, prefix=f'.{path.name}.', suffix='.tmp')
+    try:
+        if isinstance(data, str):
+            out = os.fdopen(fd, 'w', encoding=encoding)
+        else:
+            out = os.fdopen(fd, 'wb')
+        with out:
+            out.write(data)
+            out.flush()
+            os.fsync(out.fileno())
+        os.chmod(temp_name, mode)
+        os.replace(temp_name, path)
+    except BaseException:
+        Path(temp_name).unlink(missing_ok=True)
+        raise
+    # Make the rename itself durable. Not possible on Windows, and not needed there.
+    try:
+        dir_fd = os.open(path.parent, os.O_RDONLY)
+    except OSError:
+        return
+    try:
+        os.fsync(dir_fd)
+    except OSError:
+        pass
+    finally:
+        os.close(dir_fd)
+
+
 def save_note(notes_dir: str, note_path: str, content: str) -> bool:
     """Save or update a note."""
     full_path = Path(notes_dir) / note_path
@@ -980,8 +1024,7 @@ def save_note(notes_dir: str, note_path: str, content: str) -> bool:
         return False
 
     full_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(full_path, 'w', encoding='utf-8') as f:
-        f.write(content)
+    write_file_atomic(full_path, content)
 
     # Refresh the per-file mtime caches with what we just wrote, so the next
     # scan doesn't re-parse this file. extract_links + parse_tags + save are
