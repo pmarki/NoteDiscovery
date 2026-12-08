@@ -68,6 +68,7 @@
     "properties": "Tulajdonságok",
     "attachments": "Csatolmányok",
     "attachments_toggle": "Csatolmányok megjelenítése vagy elrejtése",
+    "attachments_resize": "Mellékletek nagyítása vagy kicsinyítése",
     "no_attachments": "Nincsenek csatolmányok",
     "placeholder": "Kezdj el írni markdown-ban, vagy írj / jelet a parancsokhoz...",
     "drop_hint": "💡 Beszúrás ide...",

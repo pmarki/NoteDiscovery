@@ -15,6 +15,14 @@ const LINK_ARCHIVE_POLL_MS = 20000;
 // doesn't fetch (and archive) every partial address on the way
 const LINK_PREVIEW_DELAY_MS = 800;
 
+// The attachments drawer on a phone: how far a press moves before it drags the
+// drawer, how fast a release (px per ms, over the last moments) flicks it to the
+// next height, and how long it takes to settle there
+const ATTACHMENTS_DRAG_SLOP = 6;
+const ATTACHMENTS_FLICK_SPEED = 0.5;
+const ATTACHMENTS_FLICK_WINDOW_MS = 100;
+const ATTACHMENTS_SETTLE_MS = 200;
+
 // Parses an Obsidian-style inline image size spec from an alt-like string.
 // Returns { alt, width, height } — width/height are null when not specified.
 //

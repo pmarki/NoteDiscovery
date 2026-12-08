@@ -11,6 +11,147 @@ function mediaFeature() {
         attachmentsExpanded: false,
         // How it lists them: 'cards' or 'list', separate from the folder view's choice
         attachmentsView: 'cards',
+        // On a phone the open bar is a drawer: its usual height, or tall (80% of the
+        // screen), and any height in between while its header is dragged
+        attachmentsTall: false,
+        attachmentsDragHeight: null,  // px while dragged or settling, else null
+        attachmentsSettling: false,   // animating to where a drag left it
+        
+        toggleAttachments() {
+            this.attachmentsExpanded = !this.attachmentsExpanded;
+            // Opens again at the usual height
+            if (!this.attachmentsExpanded) this.attachmentsTall = false;
+            this.saveAttachmentsExpanded();
+        },
+        
+        // The handle: tall and back, opening the bar first if it's closed
+        toggleAttachmentsTall() {
+            if (Date.now() - (this._attachmentsDraggedAt || 0) < 400) return;
+            if (!this.attachmentsExpanded) {
+                this.attachmentsExpanded = true;
+                this.saveAttachmentsExpanded();
+                return;
+            }
+            const body = this.$refs.attachmentsBody;
+            const from = body?.offsetHeight;
+            this._settleAttachments(from, !this.attachmentsTall ? this._attachmentsTallHeight() : this._attachmentsUsualHeight(), () => {
+                this.attachmentsTall = !this.attachmentsTall;
+            });
+        },
+        
+        attachmentsBodyStyle() {
+            if (this.attachmentsDragHeight !== null) return `height: ${this.attachmentsDragHeight}px; max-height: none;`;
+            if (this.attachmentsTall) return `height: ${this._attachmentsTallHeight()}px; max-height: none;`;
+            return '';
+        },
+        
+        _attachmentsIsDrawer() {
+            return window.matchMedia('(max-width: 768px)').matches;
+        },
+        
+        // The bar reaching 80% of the screen, less its header
+        _attachmentsTallHeight() {
+            const header = this.$refs.attachmentsHeader?.offsetHeight || 0;
+            const screen = window.visualViewport?.height || window.innerHeight;
+            return Math.max(0, Math.round(screen * 0.8 - header));
+        },
+        
+        // As the stylesheet has it: the content, up to 30% of the screen
+        _attachmentsUsualHeight() {
+            const body = this.$refs.attachmentsBody;
+            const screen = window.visualViewport?.height || window.innerHeight;
+            const content = body ? body.scrollHeight : 0;
+            return Math.min(content, Math.round(window.innerHeight * 0.3), screen);
+        },
+        
+        // Animates the body from one height to another, then hands over to `done`
+        _settleAttachments(from, to, done) {
+            if (from === undefined || from === to || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                this.attachmentsDragHeight = null;
+                done();
+                return;
+            }
+            this.attachmentsDragHeight = from;
+            this.$nextTick(() => {
+                // Read the start height before the transition is switched on
+                void this.$refs.attachmentsBody?.offsetHeight;
+                this.attachmentsSettling = true;
+                this.attachmentsDragHeight = to;
+                clearTimeout(this._attachmentsSettleTimer);
+                this._attachmentsSettleTimer = setTimeout(() => {
+                    this.attachmentsSettling = false;
+                    this.attachmentsDragHeight = null;
+                    done();
+                }, ATTACHMENTS_SETTLE_MS);
+            });
+        },
+        
+        // Dragging the header resizes the drawer; letting go snaps it shut, to its
+        // usual height or tall, by where it was let go and how fast it was moving
+        onAttachmentsPointerDown(event) {
+            if (!this._attachmentsIsDrawer() || event.button > 0) return;
+            // The header's buttons keep their clicks, except the handle
+            if (event.target.closest('button:not(.attachments-handle)')) return;
+            const body = this.$refs.attachmentsBody;
+            const startY = event.clientY;
+            const startHeight = this.attachmentsExpanded && body ? body.offsetHeight : 0;
+            const tall = this._attachmentsTallHeight();
+            let dragged = false;
+            // Where the finger was lately, for how fast it's moving when let go
+            let recent = [{ y: startY, t: event.timeStamp }];
+            clearTimeout(this._attachmentsSettleTimer);
+            this.attachmentsSettling = false;
+            
+            // On the window: a mouse or pen isn't held by the header once it leaves it
+            const move = (moveEvent) => {
+                if (moveEvent.pointerId !== event.pointerId) return;
+                const delta = startY - moveEvent.clientY;
+                if (!dragged && Math.abs(delta) < ATTACHMENTS_DRAG_SLOP) return;
+                if (!dragged) {
+                    dragged = true;
+                    // Opening by dragging shows the body from nothing
+                    if (!this.attachmentsExpanded) this.attachmentsExpanded = true;
+                }
+                recent.push({ y: moveEvent.clientY, t: moveEvent.timeStamp });
+                recent = recent.filter((point) => moveEvent.timeStamp - point.t <= ATTACHMENTS_FLICK_WINDOW_MS);
+                this.attachmentsDragHeight = Math.min(tall, Math.max(0, startHeight + delta));
+            };
+            const end = (endEvent) => {
+                if (endEvent.pointerId !== event.pointerId) return;
+                window.removeEventListener('pointermove', move);
+                window.removeEventListener('pointerup', end);
+                window.removeEventListener('pointercancel', end);
+                if (!dragged) return;  // A tap: the handle's click handles it
+                // The click that may follow a drag on the handle isn't a tap
+                this._attachmentsDraggedAt = Date.now();
+                const height = this.attachmentsDragHeight ?? 0;
+                // Up is positive. A finger that stopped before letting go isn't flicking.
+                const first = recent.find((point) => endEvent.timeStamp - point.t <= ATTACHMENTS_FLICK_WINDOW_MS);
+                const lastPoint = recent[recent.length - 1];
+                const speed = first && first !== lastPoint ? (first.y - lastPoint.y) / Math.max(1, endEvent.timeStamp - first.t) : 0;
+                const usual = this._attachmentsUsualHeight();
+                const stops = [0, usual, tall];
+                let target;
+                if (endEvent.type === 'pointercancel') {
+                    target = stops.reduce((a, b) => (Math.abs(b - height) < Math.abs(a - height) ? b : a));
+                } else if (speed > ATTACHMENTS_FLICK_SPEED) {
+                    target = stops.find((stop) => stop > height + 1) ?? tall;
+                } else if (speed < -ATTACHMENTS_FLICK_SPEED) {
+                    target = [...stops].reverse().find((stop) => stop < height - 1) ?? 0;
+                } else {
+                    target = stops.reduce((a, b) => (Math.abs(b - height) < Math.abs(a - height) ? b : a));
+                }
+                this._settleAttachments(height, target, () => {
+                    const open = target > 0;
+                    this.attachmentsTall = open && target === tall && tall > usual;
+                    this.attachmentsExpanded = open;
+                    this.saveAttachmentsExpanded();
+                });
+            };
+            window.addEventListener('pointermove', move);
+            window.addEventListener('pointerup', end);
+            window.addEventListener('pointercancel', end);
+        },
         
         setAttachmentsView(mode) {
             if (mode !== 'cards' && mode !== 'list') return;

@@ -68,6 +68,7 @@
     "properties": "Lastnosti",
     "attachments": "Priloge",
     "attachments_toggle": "Pokaži ali skrij priloge",
+    "attachments_resize": "Povečaj ali zmanjšaj priponke",
     "no_attachments": "Ni prilog",
     "placeholder": "Začnite pisati v markdownu ali vnesite / za ukaze...",
     "drop_hint": "💡 Spustite tukaj za vstavljanje na mesto kazalca...",

@@ -68,6 +68,7 @@
     "properties": "属性",
     "attachments": "附件",
     "attachments_toggle": "显示或隐藏附件",
+    "attachments_resize": "展开或收起附件栏",
     "no_attachments": "没有附件",
     "placeholder": "开始用 Markdown 写作，或输入 / 查看命令...",
     "drop_hint": "💡 拖放到此处以插入到光标位置...",

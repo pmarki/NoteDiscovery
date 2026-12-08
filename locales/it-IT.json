@@ -68,6 +68,7 @@
     "properties": "Proprietà",
     "attachments": "Allegati",
     "attachments_toggle": "Mostra o nascondi gli allegati",
+    "attachments_resize": "Ingrandisci o riduci gli allegati",
     "no_attachments": "Nessun allegato",
     "placeholder": "Inizia a scrivere in markdown o digita / per i comandi...",
     "drop_hint": "💡 Rilascia qui per inserire alla posizione del cursore...",

@@ -68,6 +68,7 @@
     "properties": "Propriétés",
     "attachments": "Pièces jointes",
     "attachments_toggle": "Afficher ou masquer les pièces jointes",
+    "attachments_resize": "Agrandir ou réduire les pièces jointes",
     "no_attachments": "Aucune pièce jointe",
     "placeholder": "Commencez à écrire en markdown ou tapez / pour les commandes...",
     "drop_hint": "💡 Déposez ici pour insérer à la position du curseur...",

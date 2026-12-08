@@ -551,11 +551,20 @@
                         </template>
                     </div>
                     
-                    <!-- The current note's attachments -->
+                    <!-- The current note's attachments. On a phone, a drawer: see onAttachmentsPointerDown -->
                     <div x-show="currentNote && !currentMedia"
                          class="attachments-bar border-t zen-hide"
                          style="background-color: var(--bg-secondary); border-color: var(--border-primary);">
-                        <div class="attachments-header">
+                        <div class="attachments-header" x-ref="attachmentsHeader" @pointerdown="onAttachmentsPointerDown($event)">
+                            <!-- Phones only: drag to resize the drawer, tap for tall and back -->
+                            <button type="button"
+                                    @click="toggleAttachmentsTall()"
+                                    class="attachments-handle"
+                                    :title="t('editor.attachments_resize')"
+                                    :aria-label="t('editor.attachments_resize')"
+                                    :aria-pressed="(attachmentsExpanded && attachmentsTall).toString()">
+                                <span aria-hidden="true"></span>
+                            </button>
                             <span class="attachments-title">
                                 <span aria-hidden="true">📎</span>
                                 <span x-text="t('editor.attachments')"></span>
@@ -575,7 +584,7 @@
                                 </button>
                             </div>
                             <button type="button"
-                                    @click="attachmentsExpanded = !attachmentsExpanded; saveAttachmentsExpanded()"
+                                    @click="toggleAttachments()"
                                     class="attachments-toggle"
                                     :title="t('editor.attachments_toggle')"
                                     :aria-label="t('editor.attachments_toggle')"
@@ -585,7 +594,10 @@
                                 </svg>
                             </button>
                         </div>
-                        <div x-show="attachmentsExpanded" class="attachments-body custom-scrollbar">
+                        <div x-show="attachmentsExpanded" x-ref="attachmentsBody"
+                             class="attachments-body custom-scrollbar"
+                             :class="{ 'is-settling': attachmentsSettling }"
+                             :style="attachmentsBodyStyle()">
                             <p x-show="currentAttachments().length === 0" class="attachments-empty" x-text="t('editor.no_attachments')"></p>
                             <div x-data="{ get files() { return currentAttachments() }, get filesView() { return attachmentsView } }">
                                 <!-- include: partials/files.html -->

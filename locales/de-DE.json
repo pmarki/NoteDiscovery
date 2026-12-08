@@ -68,6 +68,7 @@
     "properties": "Eigenschaften",
     "attachments": "Anhänge",
     "attachments_toggle": "Anhänge ein- oder ausblenden",
+    "attachments_resize": "Anhänge vergrößern oder verkleinern",
     "no_attachments": "Keine Anhänge",
     "placeholder": "Schreibe in Markdown oder tippe / für Befehle...",
     "drop_hint": "💡 Hier ablegen, um an Cursorposition einzufügen...",

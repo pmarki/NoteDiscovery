@@ -68,6 +68,7 @@
     "properties": "Właściwości",
     "attachments": "Załączniki",
     "attachments_toggle": "Pokaż lub ukryj załączniki",
+    "attachments_resize": "Powiększ lub zmniejsz załączniki",
     "no_attachments": "Brak załączników",
     "placeholder": "Zacznij pisać w Markdownie lub wpisz /, aby zobaczyć polecenia...",
     "drop_hint": "💡 Upuść tutaj, aby wstawić w miejscu kursora...",

@@ -68,6 +68,7 @@
     "properties": "Properties",
     "attachments": "Attachments",
     "attachments_toggle": "Show or hide attachments",
+    "attachments_resize": "Make attachments taller or shorter",
     "no_attachments": "No attachments",
     "placeholder": "Start writing in markdown, or type / for commands...",
     "drop_hint": "💡 Drop here to insert at cursor position...",
