@@ -237,7 +237,13 @@
     "ended_message_note": "Zaloguj się ponownie, aby kontynuować. Niezapisane zmiany w tej notatce zostaną zachowane.",
     "login_again": "Zaloguj się ponownie",
     "keep_failed": "Nie udało się zachować niezapisanych zmian w tej notatce na czas logowania. Najpierw skopiuj je w inne miejsce, potem się zaloguj.",
-    "login_anyway": "Zaloguj i utrać zmiany"
+    "login_anyway": "Zaloguj i utrać zmiany",
+    "refresh_title": "Twoja sesja wygasła",
+    "refresh_message": "Odśwież sesję, aby kontynuować.",
+    "refresh_message_note": "Odśwież sesję, aby kontynuować. Niezapisane zmiany w tej notatce zostaną zachowane.",
+    "refresh_session": "Odśwież sesję",
+    "refresh_keep_failed": "Nie udało się zachować niezapisanych zmian w tej notatce na czas odświeżenia. Najpierw skopiuj je w inne miejsce, potem odśwież.",
+    "refresh_anyway": "Odśwież i utrać zmiany"
   },
   "login": {
     "title": "Logowanie",

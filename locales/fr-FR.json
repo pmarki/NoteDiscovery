@@ -237,7 +237,13 @@
     "ended_message_note": "Reconnectez-vous pour continuer. Vos modifications non enregistrées de cette note sont conservées.",
     "login_again": "Se reconnecter",
     "keep_failed": "Vos modifications non enregistrées de cette note n'ont pas pu être conservées pour après la connexion. Copiez-les ailleurs d'abord, puis connectez-vous.",
-    "login_anyway": "Se connecter et perdre les modifications"
+    "login_anyway": "Se connecter et perdre les modifications",
+    "refresh_title": "Votre session a expiré",
+    "refresh_message": "Actualisez la session pour continuer.",
+    "refresh_message_note": "Actualisez la session pour continuer. Vos modifications non enregistrées de cette note sont conservées.",
+    "refresh_session": "Actualiser la session",
+    "refresh_keep_failed": "Vos modifications non enregistrées de cette note n'ont pas pu être conservées pendant l'actualisation. Copiez-les ailleurs d'abord, puis actualisez.",
+    "refresh_anyway": "Actualiser et perdre les modifications"
   },
   "login": {
     "title": "Connexion",

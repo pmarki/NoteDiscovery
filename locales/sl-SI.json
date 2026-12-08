@@ -237,7 +237,13 @@
     "ended_message_note": "Za nadaljevanje se znova prijavite. Neshranjene spremembe tega zapiska bodo ohranjene.",
     "login_again": "Znova se prijavi",
     "keep_failed": "Neshranjenih sprememb tega zapiska ni bilo mogoče ohraniti za po prijavi. Najprej jih kopirajte drugam, nato se prijavite.",
-    "login_anyway": "Prijava z izgubo sprememb"
+    "login_anyway": "Prijava z izgubo sprememb",
+    "refresh_title": "Vaša seja je potekla",
+    "refresh_message": "Za nadaljevanje osvežite sejo.",
+    "refresh_message_note": "Za nadaljevanje osvežite sejo. Neshranjene spremembe tega zapiska bodo ohranjene.",
+    "refresh_session": "Osveži sejo",
+    "refresh_keep_failed": "Neshranjenih sprememb tega zapiska ni bilo mogoče ohraniti med osvežitvijo. Najprej jih kopirajte drugam, nato osvežite.",
+    "refresh_anyway": "Osvežitev z izgubo sprememb"
   },
   "login": {
     "title": "Prijava",

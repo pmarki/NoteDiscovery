@@ -237,7 +237,13 @@
     "ended_message_note": "Jelentkezz be újra a folytatáshoz. A jegyzet nem mentett módosításai megmaradnak.",
     "login_again": "Bejelentkezés újra",
     "keep_failed": "A jegyzet nem mentett módosításait nem sikerült megőrizni a bejelentkezés utánra. Előbb másold ki őket, aztán jelentkezz be.",
-    "login_anyway": "Bejelentkezés, a módosítások elvesznek"
+    "login_anyway": "Bejelentkezés, a módosítások elvesznek",
+    "refresh_title": "A munkamenet lejárt",
+    "refresh_message": "Frissítsd a munkamenetet a folytatáshoz.",
+    "refresh_message_note": "Frissítsd a munkamenetet a folytatáshoz. A jegyzet nem mentett módosításai megmaradnak.",
+    "refresh_session": "Munkamenet frissítése",
+    "refresh_keep_failed": "A jegyzet nem mentett módosításait nem sikerült megőrizni a frissítés utánra. Előbb másold ki őket, aztán frissíts.",
+    "refresh_anyway": "Frissítés, a módosítások elvesznek"
   },
   "login": {
     "title": "Bejelentkezés",

@@ -49,6 +49,20 @@ function sessionFeature() {
                 .finally(() => { this._loginProbe = null; });
         },
 
+        // The dialog's text. Without the app's own login, whatever login sits in front
+        // may well let the reload through, so it's a session to refresh, not a login.
+        loginText(key) {
+            const refresh = {
+                ended_title: 'refresh_title',
+                ended_message: 'refresh_message',
+                ended_message_note: 'refresh_message_note',
+                login_again: 'refresh_session',
+                keep_failed: 'refresh_keep_failed',
+                login_anyway: 'refresh_anyway',
+            };
+            return this.t(`session.${this.authEnabled ? key : refresh[key]}`);
+        },
+
         // Reloading goes through the login, and back here with the note restored
         loginAgain({ force = false } = {}) {
             noteEditor?.flush();

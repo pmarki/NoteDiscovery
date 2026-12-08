@@ -237,7 +237,13 @@
     "ended_message_note": "Accedi di nuovo per continuare. Le modifiche non salvate a questa nota vengono conservate.",
     "login_again": "Accedi di nuovo",
     "keep_failed": "Non è stato possibile conservare le modifiche non salvate a questa nota per dopo l'accesso. Copiale altrove prima, poi accedi.",
-    "login_anyway": "Accedi e perdi le modifiche"
+    "login_anyway": "Accedi e perdi le modifiche",
+    "refresh_title": "La sessione è scaduta",
+    "refresh_message": "Aggiorna la sessione per continuare.",
+    "refresh_message_note": "Aggiorna la sessione per continuare. Le modifiche non salvate a questa nota vengono conservate.",
+    "refresh_session": "Aggiorna sessione",
+    "refresh_keep_failed": "Non è stato possibile conservare le modifiche non salvate a questa nota durante l'aggiornamento. Copiale altrove prima, poi aggiorna.",
+    "refresh_anyway": "Aggiorna e perdi le modifiche"
   },
   "login": {
     "title": "Accesso",

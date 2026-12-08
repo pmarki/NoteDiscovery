@@ -237,7 +237,13 @@
     "ended_message_note": "Melde dich erneut an, um weiterzuarbeiten. Deine ungespeicherten Änderungen an dieser Notiz bleiben erhalten.",
     "login_again": "Erneut anmelden",
     "keep_failed": "Deine ungespeicherten Änderungen an dieser Notiz konnten nicht für nach der Anmeldung aufbewahrt werden. Kopiere sie zuerst woandershin und melde dich dann an.",
-    "login_anyway": "Anmelden und Änderungen verwerfen"
+    "login_anyway": "Anmelden und Änderungen verwerfen",
+    "refresh_title": "Deine Sitzung ist abgelaufen",
+    "refresh_message": "Erneuere die Sitzung, um weiterzuarbeiten.",
+    "refresh_message_note": "Erneuere die Sitzung, um weiterzuarbeiten. Deine ungespeicherten Änderungen an dieser Notiz bleiben erhalten.",
+    "refresh_session": "Sitzung erneuern",
+    "refresh_keep_failed": "Deine ungespeicherten Änderungen an dieser Notiz konnten nicht über die Erneuerung hinweg aufbewahrt werden. Kopiere sie zuerst woandershin und erneuere dann.",
+    "refresh_anyway": "Erneuern und Änderungen verwerfen"
   },
   "login": {
     "title": "Anmelden",

@@ -237,7 +237,13 @@
     "ended_message_note": "Vuelve a iniciar sesión para seguir trabajando. Tus cambios sin guardar en esta nota se conservan.",
     "login_again": "Iniciar sesión de nuevo",
     "keep_failed": "No se pudieron conservar tus cambios sin guardar en esta nota para después de iniciar sesión. Cópialos en otro sitio primero y luego inicia sesión.",
-    "login_anyway": "Iniciar sesión y perder los cambios"
+    "login_anyway": "Iniciar sesión y perder los cambios",
+    "refresh_title": "Tu sesión ha caducado",
+    "refresh_message": "Renueva la sesión para seguir trabajando.",
+    "refresh_message_note": "Renueva la sesión para seguir trabajando. Tus cambios sin guardar en esta nota se conservan.",
+    "refresh_session": "Renovar sesión",
+    "refresh_keep_failed": "No se pudieron conservar tus cambios sin guardar en esta nota al renovar. Cópialos en otro sitio primero y luego renueva.",
+    "refresh_anyway": "Renovar y perder los cambios"
   },
   "login": {
     "title": "Iniciar sesión",

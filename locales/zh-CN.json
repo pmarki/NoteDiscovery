@@ -237,7 +237,13 @@
     "ended_message_note": "请重新登录以继续。此笔记中未保存的更改会被保留。",
     "login_again": "重新登录",
     "keep_failed": "无法在登录后保留此笔记中未保存的更改。请先将其复制到别处，然后再登录。",
-    "login_anyway": "登录并丢弃更改"
+    "login_anyway": "登录并丢弃更改",
+    "refresh_title": "会话已过期",
+    "refresh_message": "请刷新会话以继续。",
+    "refresh_message_note": "请刷新会话以继续。此笔记中未保存的更改会被保留。",
+    "refresh_session": "刷新会话",
+    "refresh_keep_failed": "无法在刷新后保留此笔记中未保存的更改。请先将其复制到别处，然后再刷新。",
+    "refresh_anyway": "刷新并丢弃更改"
   },
   "login": {
     "title": "登录",
