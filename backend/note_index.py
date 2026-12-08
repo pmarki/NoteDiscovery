@@ -84,6 +84,7 @@ class NoteIndex:
 
     def __init__(self) -> None:
         self._lock = threading.RLock()
+        self._search_build_lock = threading.Lock()
 
         self._notes: Dict[str, NoteRecord] = {}              # path -> record
         self._folders: Set[str] = set()
@@ -151,6 +152,13 @@ class NoteIndex:
         if self._search_built:
             return True
 
+        # One build at a time: searches arriving during it wait and reuse it,
+        # instead of each reading the whole vault again.
+        with self._search_build_lock:
+            return self._build_search_index(notes_dir)
+
+    def _build_search_index(self, notes_dir: str) -> bool:
+        """Body of ensure_search_index_built. Call only while holding _search_build_lock."""
         with self._lock:
             if self._search_built:
                 return True

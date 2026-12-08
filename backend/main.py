@@ -1300,7 +1300,7 @@ def get_link_preview_file(name: str):
 
 
 @api_router.get("/media/{media_path:path}", tags=["Media"])
-async def get_media(media_path: str):
+def get_media(media_path: str):
     """
     Serve a media file (image, audio, video, PDF) with authentication protection.
     """
@@ -1811,7 +1811,7 @@ def empty_the_trash(request: Request):
 # --- Tags Endpoints ---
 
 @api_router.get("/tags", tags=["Tags"])
-async def list_tags():
+def list_tags():
     """
     Get all tags used across all notes with their counts.
     
@@ -1826,7 +1826,7 @@ async def list_tags():
 
 
 @api_router.get("/tags/{tag_name}", tags=["Tags"])
-async def get_notes_by_tag_endpoint(
+def get_notes_by_tag_endpoint(
     tag_name: str,
     limit: Optional[int] = None,
     offset: int = 0
@@ -1876,7 +1876,7 @@ async def get_notes_by_tag_endpoint(
 
 @api_router.get("/templates", tags=["Templates"])
 @limiter.limit("120/minute")
-async def list_templates(request: Request):
+def list_templates(request: Request):
     """
     List all available templates from _templates folder.
     
@@ -1892,7 +1892,7 @@ async def list_templates(request: Request):
 
 @api_router.get("/templates/{template_name}", tags=["Templates"])
 @limiter.limit("120/minute")
-async def get_template(request: Request, template_name: str):
+def get_template(request: Request, template_name: str):
     """
     Get content of a specific template.
     
@@ -1996,7 +1996,7 @@ async def create_note_from_template(request: Request, data: dict):
 # --- Notes Endpoints ---
 
 @api_router.get("/notes", tags=["Notes"])
-async def list_notes(
+def list_notes(
     limit: Optional[int] = None,
     offset: int = 0
 ):
@@ -2052,7 +2052,7 @@ def _content_hash(content: str) -> str:
 
 
 @api_router.get("/notes/{note_path:path}", tags=["Notes"])
-async def get_note(note_path: str, include_backlinks: bool = True):
+def get_note(note_path: str, include_backlinks: bool = True):
     """Get a specific note's content with optional backlinks"""
     try:
         content = get_note_content(config['storage']['notes_dir'], note_path)
@@ -2344,7 +2344,7 @@ def download_folder_archive(request: Request, folder: str = ""):
 
 @api_router.get("/export/{note_path:path}", tags=["Export"])
 @limiter.limit("30/minute")
-async def export_note_to_html(request: Request, note_path: str, theme: Optional[str] = None, download: bool = True):
+def export_note_to_html(request: Request, note_path: str, theme: Optional[str] = None, download: bool = True):
     """
     Export a note as a standalone HTML file.
 
@@ -2431,7 +2431,7 @@ async def export_note_to_html(request: Request, note_path: str, theme: Optional[
 
 
 @api_router.get("/search", tags=["Search"])
-async def search(
+def search(
     q: str,
     limit: Optional[int] = None,
     offset: int = 0
@@ -2521,7 +2521,7 @@ def _is_under_system_folder(path: str) -> bool:
 
 
 @api_router.get("/graph", tags=["Graph"])
-async def get_graph(include_system_folders: bool = True):
+def get_graph(include_system_folders: bool = True):
     """Graph data (nodes + resolved wikilink/markdown edges) for the visualizer.
 
     `include_system_folders` defaults to true so existing clients keep the full
@@ -2581,7 +2581,7 @@ async def toggle_plugin(request: Request, plugin_name: str, enabled: dict):
 # ============================================================================
 
 @api_router.get("/index/stats", tags=["System"])
-async def get_index_stats():
+def get_index_stats():
     return note_index.stats()
 
 
@@ -2591,7 +2591,7 @@ async def get_index_stats():
 
 @api_router.get("/stats", tags=["Stats"])
 @limiter.limit("30/minute")
-async def get_stats(request: Request):
+def get_stats(request: Request):
     """At-a-glance counts for dashboard widgets (Homepage etc.).
 
     All vault aggregates are read from the in-memory index — no file walk on
@@ -2703,7 +2703,7 @@ async def create_share(request: Request, note_path: str, data: dict = None):
 
 @api_router.get("/share/{note_path:path}", tags=["Sharing"])
 @limiter.limit("120/minute")
-async def get_share_status(request: Request, note_path: str):
+def get_share_status(request: Request, note_path: str):
     """
     Get the share status for a note.
     Returns whether the note is shared and its share URL if so.
@@ -2755,7 +2755,7 @@ async def check_share_slug(request: Request, slug: str, note_path: str = ""):
 
 @api_router.get("/shared-notes", tags=["Sharing"])
 @limiter.limit("60/minute")
-async def list_shared_notes(request: Request):
+def list_shared_notes(request: Request):
     """
     Get a list of all currently shared note paths.
     Used for displaying share indicators in the UI.
@@ -2798,7 +2798,7 @@ async def delete_share(request: Request, note_path: str):
 
 @app.get("/share/{token}", response_class=HTMLResponse, tags=["Sharing"])
 @limiter.limit("60/minute")
-async def view_shared_note(request: Request, token: str):
+def view_shared_note(request: Request, token: str):
     """
     View a shared note by its token.
     No authentication required - anyone with the token can view.
