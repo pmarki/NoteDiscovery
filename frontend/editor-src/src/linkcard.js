@@ -81,7 +81,7 @@ export function cardAddress(node) {
     return isBareLink(child.text, href) ? href : null;
 }
 
-function findCards(doc, draw) {
+function findCards(doc, draw, drawOpen) {
     const decorations = [];
     doc.descendants((node, pos) => {
         if (node.type.spec.tableRole === 'table') return false; // A card doesn't fit in a cell
@@ -89,7 +89,15 @@ function findCards(doc, draw) {
         if (!href) return true;
         const end = pos + node.nodeSize;
         decorations.push(
-            Decoration.node(pos, end, { class: 'link-card-source' }),
+            Decoration.node(pos, end, { class: 'link-card-source' }, { linkCardSource: true }),
+            // Opening the page, before the address
+            Decoration.widget(pos + 1, () => drawOpen(href), {
+                key: `link-card-open:${href}`,
+                side: -1,
+                ignoreSelection: true,
+                stopEvent: () => true,
+                destroy: (dom) => dom.linkCardView?.destroy(),
+            }),
             Decoration.widget(end, (view, getPos) => draw(view, getPos, href), {
                 key: `link-card:${href}`,
                 side: -1,
@@ -105,7 +113,8 @@ function findCards(doc, draw) {
 
 /**
  * A card under every paragraph that is only a web address. The Markdown keeps the
- * bare address; the app draws the card with `draw('linkCard', element, { href })`.
+ * bare address; the app draws the card with `draw('linkCard', element, { href })`,
+ * and the button opening the page, before the address, with `draw('linkCardOpen', ...)`.
  */
 export const LinkCards = Extension.create({
     name: 'linkCards',
@@ -171,14 +180,37 @@ export const LinkCards = Extension.create({
             card.redraw();
             return dom;
         };
+        const drawOpen = (href) => {
+            const dom = document.createElement('span');
+            dom.className = 'link-card-open';
+            dom.contentEditable = 'false';
+            const button = { name: 'linkCardOpen', redraw: () => draw('linkCardOpen', dom, { href }) };
+            views?.add(button);
+            dom.linkCardView = { destroy: () => views?.delete(button) };
+            // Pressing it would move the cursor or take the focus off the editor
+            dom.addEventListener('mousedown', (event) => event.preventDefault());
+            button.redraw();
+            return dom;
+        };
         const key = new PluginKey('linkCards');
         return [new Plugin({
             key,
             state: {
-                init: (_, state) => findCards(state.doc, drawCard),
-                apply: (tr, cards) => (tr.docChanged ? findCards(tr.doc, drawCard) : cards),
+                init: (_, state) => findCards(state.doc, drawCard, drawOpen),
+                apply: (tr, cards) => (tr.docChanged ? findCards(tr.doc, drawCard, drawOpen) : cards),
             },
-            props: { decorations: (state) => key.getState(state) },
+            props: {
+                decorations: (state) => {
+                    const cards = key.getState(state);
+                    // The address being edited, so its card can show it belongs to it
+                    const { $from } = state.selection;
+                    if ($from.depth === 0) return cards;
+                    const from = $from.before();
+                    const to = $from.after();
+                    if (!cards.find(from, to, (spec) => spec.linkCardSource).length) return cards;
+                    return cards.add(state.doc, [Decoration.node(from, to, { class: 'link-card-active' })]);
+                },
+            },
         })];
     },
 });

@@ -197,18 +197,8 @@ body {
     padding: 20px;
 }
 
-/* A web address alone in its paragraph, shown as a card. Edit mode keeps the
-   address above it, small, so it can still be changed; reading shows the card only. */
-.note-editor-content[contenteditable="true"] .link-card-source {
-    margin-bottom: 0.25em;
-    font-size: 0.8em;
-}
-.note-editor-content[contenteditable="true"] .link-card-source a {
-    color: var(--text-tertiary);
-}
-.note-editor-content[contenteditable="false"] .link-card-source {
-    display: none;
-}
+/* A web address alone in its paragraph, shown as a card. Editing shows the address
+   in full as the card's header, one framed item with it; reading shows the card only. */
 .note-editor-content .link-card {
     display: flex;
     max-width: 640px;
@@ -221,6 +211,49 @@ body {
     text-decoration: none;
     cursor: default;
     user-select: none;
+    transition: border-color 0.15s;
+}
+.note-editor-content[contenteditable="true"] .link-card-source {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4em;
+    max-width: 640px;
+    margin-bottom: 0;
+    padding: 0.45em 0.75em;
+    border: 1px solid var(--border-primary);
+    border-radius: 8px 8px 0 0;
+    background-color: var(--bg-tertiary);
+    font-size: 0.85em;
+    line-height: 1.5;
+    transition: border-color 0.15s;
+}
+.note-editor-content[contenteditable="true"] .link-card-source a {
+    min-width: 0;
+    color: var(--text-secondary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.note-editor-content[contenteditable="true"] .link-card-source + .link-card {
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+}
+/* Pointing at either part, or editing the address, marks the whole item */
+.note-editor-content[contenteditable="true"] .link-card-source:hover,
+.note-editor-content[contenteditable="true"] .link-card-source:hover + .link-card,
+.note-editor-content[contenteditable="true"] .link-card-source:has(+ .link-card:hover),
+.note-editor-content[contenteditable="true"] .link-card-source + .link-card:hover {
+    border-color: var(--border-secondary);
+}
+.note-editor-content[contenteditable="true"] .link-card-source.link-card-active,
+.note-editor-content[contenteditable="true"] .link-card-source.link-card-active + .link-card {
+    border-color: var(--accent-primary);
+}
+.note-editor-content[contenteditable="false"] .link-card-source {
+    display: none;
+}
+/* Editing shows the address in the header already */
+.note-editor-content[contenteditable="true"] .link-card-address {
+    display: none;
 }
 /* Only reading opens the page on a click; while editing, only the card's buttons act */
 .note-editor-content[contenteditable="false"] .link-card {
@@ -283,11 +316,14 @@ body {
     color: var(--text-tertiary);
     cursor: pointer;
 }
-/* Open in a new tab, inline before the title */
+/* Open in a new tab, before the address */
 .note-editor-content .link-card-open {
-    display: inline-flex;
-    margin: -0.3em 0.15em -0.3em -0.3em;
-    vertical-align: middle;
+    display: flex;
+    flex-shrink: 0;
+    margin: -0.15em 0 -0.15em -0.35em;
+}
+.note-editor-content .link-card-open .link-card-action {
+    padding: 0.2em;
 }
 .note-editor-content .link-card-action:hover {
     background-color: var(--bg-primary);

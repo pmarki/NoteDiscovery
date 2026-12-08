@@ -665,6 +665,11 @@ function editorFeature() {
         _drawNode(name, element, attrs) {
             if (name === 'frontmatter') this._drawFrontmatter(attrs);
             else if (name === 'linkCard') this._drawLinkCard(element, attrs.href);
+            else if (name === 'linkCardOpen') {
+                element.replaceChildren(this._linkCardButton(
+                    (tag, className) => Object.assign(document.createElement(tag), { className }),
+                    this.t('format.open_link'), ACTION_ICONS.openNewTab, () => this.openLinkAddress(attrs.href)));
+            }
             else if (name === 'wikilink') this._drawWikilink(element, attrs);
             else if (name === 'mathInline') this._drawMath(element, attrs.source, false);
             else if (name === 'mathBlock') this._drawMath(element, attrs.source, true);
@@ -716,22 +721,23 @@ function editorFeature() {
                 return node;
             };
             const body = part('span', 'link-card-body');
-            const title = part('span', 'link-card-title');
-            const open = this._linkCardButton(part, this.t('format.open_link'), ACTION_ICONS.openNewTab, () => this.openLinkAddress(href));
-            open.classList.add('link-card-open');
-            title.append(open, usable ? preview.title : host);
-            body.append(title);
-            const description = usable ? preview.description : href;
-            if (description) body.append(part('span', 'link-card-description', description));
-            const site = part('span', 'link-card-site');
-            if (preview?.icon) {
-                const icon = part('img', 'link-card-icon');
-                icon.src = preview.icon;
-                icon.alt = '';
-                site.append(icon);
+            body.append(part('span', 'link-card-title', usable ? preview.title : host));
+            if (usable && preview.description) body.append(part('span', 'link-card-description', preview.description));
+            // Without a preview, reading shows the address here; editing has it just above
+            else if (!usable) body.append(part('span', 'link-card-description link-card-address', href));
+            // The site, unless the title is already just its name
+            const siteName = usable ? (preview.site_name || host) : null;
+            if (siteName || preview?.icon) {
+                const site = part('span', 'link-card-site');
+                if (preview?.icon) {
+                    const icon = part('img', 'link-card-icon');
+                    icon.src = preview.icon;
+                    icon.alt = '';
+                    site.append(icon);
+                }
+                if (siteName) site.append(part('span', 'truncate', siteName));
+                body.append(site);
             }
-            site.append(part('span', 'truncate', (usable && preview.site_name) || host));
-            body.append(site);
             const footer = part('span', 'link-card-footer');
             if (preview?.archive) footer.append(this._linkArchiveRow(href, preview.archive, part));
             footer.append(this._linkCardActions(element, href, part));
@@ -750,7 +756,7 @@ function editorFeature() {
         },
         
         // Changing the address and fetching its preview again. Only edit mode shows
-        // them; opening it, before the title, shows in both.
+        // them; opening the page is a button before the address.
         _linkCardActions(element, href, part) {
             const actions = part('span', 'link-card-actions');
             const button = (label, icon, run) => actions.append(this._linkCardButton(part, label, icon, run));

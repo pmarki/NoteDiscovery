@@ -422,6 +422,29 @@ test('removing a card deletes its address, and undo brings it back', () => {
     }
 });
 
+test('the open button sits before the address and stays out of the Markdown', () => {
+    cardEditor.setMarkdown('https://example.com/a\n', { resetHistory: true });
+    const source = cardRoot.querySelector('.link-card-source');
+    assert.equal(source.firstElementChild.classList.contains('link-card-open'), true);
+    assert.equal(source.textContent, 'https://example.com/a');
+    assert.equal(cardEditor.getMarkdown(), 'https://example.com/a\n');
+    // Positions in the address are unchanged by the button
+    cardEditor.setMarkdown('http://example.com/a\n', { resetHistory: true });
+    const { view } = cardTiptap();
+    view.dispatch(view.state.tr.insertText('s', 5));
+    assert.equal(cardEditor.getMarkdown(), 'https://example.com/a\n');
+});
+
+test('the address being edited is marked, and only then', () => {
+    cardEditor.setMarkdown('Intro\n\nhttps://example.com/a\n', { resetHistory: true });
+    const tiptap = cardTiptap();
+    const active = () => cardRoot.querySelectorAll('.link-card-source.link-card-active').length;
+    tiptap.commands.setTextSelection(2);
+    assert.equal(active(), 0);
+    tiptap.commands.setTextSelection(tiptap.state.doc.content.size - 2);
+    assert.equal(active(), 1);
+});
+
 test('a www. text pointing elsewhere keeps the link form', () => {
     assert.equal(roundTrip('[www.example.com](https://other.example/)\n'), '[www.example.com](https://other.example/)\n');
 });
